@@ -1,0 +1,176 @@
+# SermonBrief: Build Phases
+
+One phase per session. If a phase is using too much context, finish the current function, update this file, and continue in a new session.
+
+Status: ⬜ not started · 🟡 in progress · ✅ done
+
+---
+
+## Phase 1: Project setup
+**Status:** 🟡 (only the GitHub repo is left)
+
+What we'll do:
+- Create the Python project with `uv` and add FastAPI
+- Write the Dockerfile for the backend
+- Write `docker-compose.yml` with two containers: backend and PostgreSQL
+- Add a Docker volume so database data survives restarts
+- Fill in `.env.example` (setting names only) and `.env` (real values, never committed)
+- Add `.gitignore` and `.dockerignore`
+- Make a simple `/health` endpoint
+- Create the GitHub repo and push
+
+**Done when:** `docker compose up` starts both containers and `/health` responds.
+
+---
+
+## Phase 2: YouTube
+**Status:** ⬜
+
+What we'll do:
+- Find today's NSPPD livestream on the channel
+- Get the video's exact title, date and link
+- Check whether the live has ended
+- Check whether captions are available yet
+- Download the captions with timestamps
+- Test whether caption downloads work from a cloud server (the biggest risk)
+
+**Done when:** given a video link, we get back the exact title and the timestamped captions.
+
+---
+
+## Phase 3: AI extraction
+**Status:** ⬜
+
+What we'll do:
+- Define the shape of the result: prayer points, scriptures, 7 declarations, announcements (each with timestamps and the caption excerpt it came from)
+- Write the prompt that tells the AI what to extract and what to ignore
+- Connect to Groq, behind a common interface so Claude can replace it later
+- Add Claude as a second provider
+- Compare both on a few past livestreams
+
+**Done when:** we pass in captions and get back the 4 categories as structured data.
+
+---
+
+## Phase 4: Validation and KJV check
+**Status:** ⬜
+
+What we'll do:
+- Download the KJV Bible and store it locally
+- Check each scripture against the KJV: correct, partial, paraphrased, wrong, or not found
+- Check that each excerpt the AI quoted really exists in the captions (catches made-up items)
+- Check there are exactly 7 declarations
+- Mark each item as verified or flagged, never silently fix it
+
+**Done when:** every extracted item has a verified or flagged status with a reason.
+
+---
+
+## Phase 5: Database
+**Status:** ⬜
+
+What we'll do:
+- Design the tables: videos, runs, steps, extracted items, deliveries, errors
+- Set up migrations so the same schema works locally and on Supabase
+- Write functions to save and read runs and results
+
+**Done when:** a full run and its results can be saved and read back.
+
+---
+
+## Phase 6: Telegram
+**Status:** ⬜
+
+What we'll do:
+- Create the bot with BotFather and get Mum's chat ID
+- Format the message: title as heading, then the 4 sections
+- Send it, and handle long messages (Telegram's length limit)
+- Put delivery behind a common interface so WhatsApp can be added later
+
+**Done when:** a formatted message arrives on Telegram.
+
+---
+
+## Phase 7: Pipeline
+**Status:** ⬜
+
+What we'll do:
+- Join Phases 2–6 into one flow
+- Wait and re-check every 10 minutes until captions are ready, then stop at a cut-off time
+- Save each step's result so a failed step can be retried without starting over
+- Prevent duplicate runs and duplicate messages
+- Retry failed calls with waiting time between attempts
+- Alert you (not Mum) when something fails
+- Add logging
+
+**Done when:** one command processes a whole day from start to finish.
+
+---
+
+## Phase 8: API
+**Status:** ⬜
+
+What we'll do:
+- Endpoints for runs, run details, extracted results, logs and delivery status
+- A retry endpoint for failed runs
+- Login so only you can see the data
+- Allow the dashboard's address to call the API (CORS)
+
+**Done when:** all the dashboard's data is available from the API, behind a login.
+
+---
+
+## Phase 9: Dashboard
+**Status:** ⬜
+
+What we'll do:
+- Login page
+- Overview page: today's status, recent runs
+- Run detail page: title, prayer points, scriptures, declarations, announcements, flags
+- Logs and failed runs, with a retry button
+- Plain HTML, CSS and JS calling the API
+
+**Done when:** you can view and retry runs from the browser.
+
+---
+
+## Phase 10: Deploy and schedule
+**Status:** ⬜
+
+What we'll do:
+- Decide where the pipeline runs (cloud or home), based on the Phase 2 test
+- Set up the Monday–Friday schedule
+- Move the database to Supabase
+- Deploy the API to Render and the dashboard to Vercel
+- Set secrets in each platform (never in code)
+
+**Done when:** it runs by itself every weekday morning.
+
+---
+
+## Phase 11: V2 audio clips
+**Status:** ⬜
+
+What we'll do:
+- Download the livestream audio
+- Cut one clip per prayer point using the saved timestamps (ffmpeg)
+- Send the clips on Telegram with the text message
+
+**Done when:** Mum receives audio clips of the prayer points.
+
+---
+
+## Phase 12: V3 WhatsApp
+**Status:** ⬜
+
+What we'll do:
+- Set up the WhatsApp Cloud API
+- Add WhatsApp as a second delivery channel, keeping Telegram
+
+**Done when:** the message arrives on both Telegram and WhatsApp.
+
+---
+
+## Session notes
+<!-- At the end of each session, add 1–3 lines: what was finished, what's next, any open problem. -->
+- **2026-12-16 (Phase 1):** uv project, Dockerfile, docker-compose (api + postgres:17 with volume), .env/.env.example, ignore files and /health are done and tested. Still to do: create the GitHub repo and push.
