@@ -7,7 +7,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done
 ---
 
 ## Phase 1: Project setup
-**Status:** 🟡 (only the GitHub repo is left)
+**Status:** ✅
 
 What we'll do:
 - Create the Python project with `uv` and add FastAPI
@@ -173,4 +173,4 @@ What we'll do:
 
 ## Session notes
 <!-- At the end of each session, add 1–3 lines: what was finished, what's next, any open problem. -->
-- **2026-12-16 (Phase 1):** uv project, Dockerfile, docker-compose (api + postgres:17 with volume), .env/.env.example, ignore files and /health are done and tested. Still to do: create the GitHub repo and push.
+- **2026-12-16 (Phase 1):** uv project, Dockerfile, docker-compose (api + postgres:17 with volume), .env/.env.example, ignore files and /health are done and tested. Pushed to https://github.com/O-M-Destiny/SermonBrief. Next: Phase 2 (YouTube).
