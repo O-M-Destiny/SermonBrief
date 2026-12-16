@@ -17,10 +17,12 @@ Act as a senior software engineer and mentor. The user is learning, so explain e
 - Follow the SOLID principles.
 - Keep concerns clearly separated: each module has one job (YouTube, extraction, validation, database, delivery, API). The core pipeline must not depend on a specific LLM provider or messaging app (use interfaces).
 - Small functions with clear names and type hints.
+- No unnecessary comments or docstrings. Clear names should explain the code.
+- Every Python file ends with a commented Docker command to run that module by itself, e.g. `# docker compose run --rm api python -m app.youtube.captions`.
 - No hardcoded secrets. Read config from environment variables (`.env`, never committed).
 
 ## Testing
-- Every script ends with an `if __name__ == "__main__":` block that tests its functions one by one.
+- Every module (except `app/main.py`) ends with an `if __name__ == "__main__":` block that tests its functions one by one, followed by its Docker run command as a comment.
 - Test each function on its own as soon as it's written, using that block.
 - After each function or module, give the user the exact command and a sample test input so they can run it themselves.
 
