@@ -1,0 +1,26 @@
+name: Test Cloud Captions
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: "YouTube video ID to fetch captions for"
+        required: true
+        default: "gMZ6zPk_jKI"
+
+jobs:
+  test-captions:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies
+        run: uv sync --locked --no-install-project
+
+      - name: Fetch captions from cloud runner
+        run: uv run python -m app.youtube.captions "${{ inputs.video_id }}"
