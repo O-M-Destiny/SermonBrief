@@ -24,7 +24,7 @@ What we'll do:
 ---
 
 ## Phase 2: YouTube
-**Status:** ⬜
+**Status:** 🟡
 
 What we'll do:
 - Find today's NSPPD livestream on the channel
@@ -69,9 +69,12 @@ What we'll do:
 ## Phase 5: Database
 **Status:** ⬜
 
+⚠️ **Before writing any code:** explain the database part in depth first (tables, plain SQL migration files, how `migrate.py` runs them, why old migrations are never edited, how the same files work on Supabase). The user doesn't fully understand it yet.
+
 What we'll do:
 - Design the tables: videos, runs, steps, extracted items, deliveries, errors
-- Set up migrations so the same schema works locally and on Supabase
+- Write plain SQL migration files (`001_create_tables.sql`, ...), no ORM
+- Write `migrate.py` to run new migrations in order, so the same schema works locally and on Supabase
 - Write functions to save and read runs and results
 
 **Done when:** a full run and its results can be saved and read back.
@@ -174,3 +177,4 @@ What we'll do:
 ## Session notes
 <!-- At the end of each session, add 1–3 lines: what was finished, what's next, any open problem. -->
 - **2026-12-16 (Phase 1):** uv project, Dockerfile, docker-compose (api + postgres:17 with volume), .env/.env.example, ignore files and /health are done and tested. Pushed to https://github.com/O-M-Destiny/SermonBrief. Next: Phase 2 (YouTube).
+- **2026-12-21 (Phase 2 - in progress):** Created `app/youtube/` (`models.py` with Pydantic `VideoInfo` & `CaptionSegment`, `captions.py` with `has_captions` & `fetch_captions` using `youtube-transcript-api`) and centralized `@log_call` decorator in `app/core/logging.py`. Tested in Docker on a real NSPPD video. Next: build `video.py` (channel lookup, title/date/link, live-ended check) and test caption downloads from a cloud server.
