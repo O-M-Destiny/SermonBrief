@@ -111,9 +111,12 @@ def find_todays_livestream(channel_handle: str = settings.youtube_channel_handle
     response.raise_for_status()
 
     for item in response.json().get("items", []):
-        video_id = item["snippet"]["resourceId"]["videoId"]
+        snippet = item["snippet"]
+        if "nsppd" not in snippet["title"].lower():
+            continue
+        video_id = snippet["resourceId"]["videoId"]
         video = get_video_info(video_id)
-        if video.published_at.date() == lookup_date and "nsppd" in video.title.lower():
+        if video.published_at.date() == lookup_date:
             return video
 
     return None
