@@ -76,12 +76,13 @@ def fetch_captions(video_id: str, language: str = "en") -> list[CaptionSegment]:
 
 if __name__ == "__main__":
     video_id = sys.argv[1] if len(sys.argv) > 1 else "gMZ6zPk_jKI"
-    print(f"has_captions({video_id!r}, 'en'):", has_captions(video_id, "en"))
-    # print(f"has_captions({video_id!r}, 'fr'):", has_captions(video_id, "fr"))
+    available = has_captions(video_id, "en")
+    print(f"has_captions({video_id!r}, 'en'):", available)
 
-    segments = fetch_captions(video_id)
-    print(f"fetch_captions({video_id!r}): {len(segments)} segments")
-    for segment in segments[:3]:
-        print(" ", segment)
+    if available:
+        segments = fetch_captions(video_id)
+        print(f"fetch_captions({video_id!r}): {len(segments)} segments")
+        for segment in segments[:3]:
+            print(" ", segment)
 
 # docker compose run --rm api python -m app.youtube.captions
