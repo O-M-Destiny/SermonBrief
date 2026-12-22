@@ -123,6 +123,7 @@ def find_todays_livestream(channel_handle: str = settings.youtube_channel_handle
 
 
 if __name__ == "__main__":
+    print("today's livestream (happy path):", find_todays_livestream())
     # sample_urls = [
     #     "https://www.youtube.com/watch?v=gMZ6zPk_jKI",
     #     "https://www.youtube.com/live/gMZ6zPk_jKI?si=abc123",
@@ -143,7 +144,7 @@ if __name__ == "__main__":
     # except ValueError as exc:
     #     print("uploads playlist (failure path):", exc)
 
-    print("today's livestream (happy path):", find_todays_livestream())
+   
     # print(
     #     "no livestream date (none path):",
     #     find_todays_livestream(target_date=date(2020, 1, 1)),
