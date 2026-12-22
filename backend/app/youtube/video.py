@@ -144,9 +144,9 @@ if __name__ == "__main__":
     #     print("uploads playlist (failure path):", exc)
 
     print("today's livestream (happy path):", find_todays_livestream())
-    print(
-        "no livestream date (none path):",
-        find_todays_livestream(target_date=date(2020, 1, 1)),
-    )
+    # print(
+    #     "no livestream date (none path):",
+    #     find_todays_livestream(target_date=date(2020, 1, 1)),
+    # )
 
 # docker compose run --rm api python -m app.youtube.video
