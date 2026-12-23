@@ -1,3 +1,5 @@
+from typing import Literal
+
 from pydantic import BaseModel
 
 
@@ -10,7 +12,7 @@ class PrayerPoint(BaseModel):
 
 class Scripture(BaseModel):
     reference: str
-    quoted_text: str
+    found_by: Literal["stated", "recognised"]
     start: float
     excerpt: str
 
@@ -48,9 +50,15 @@ if __name__ == "__main__":
         "scriptures": [
             {
                 "reference": "Isaiah 60:1",
-                "quoted_text": "Arise, shine; for thy light is come, and the glory of the Lord is risen upon thee.",
+                "found_by": "stated",
                 "start": 2100.0,
                 "excerpt": "isaiah 60 verse 1 arise shine for thy light is come"
+            },
+            {
+                "reference": "Isaiah 54:17",
+                "found_by": "recognised",
+                "start": 2450.0,
+                "excerpt": "no weapon fashioned against me shall prosper"
             }
         ],
         "declarations": [
@@ -72,7 +80,7 @@ if __name__ == "__main__":
 
     result = ExtractionResult.model_validate_json(sample_ai_json)
     print("Prayer points:", len(result.prayer_points), "->", result.prayer_points[0])
-    print("Scriptures:", len(result.scriptures), "->", result.scriptures[0])
+    print("Scriptures:", len(result.scriptures), "->", result.scriptures)
     print("Declarations:", len(result.declarations), "->", result.declarations[0])
     print("Announcements:", len(result.announcements), "->", result.announcements[0])
 

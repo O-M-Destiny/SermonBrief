@@ -39,13 +39,14 @@ What we'll do:
 ---
 
 ## Phase 3: AI extraction
-**Status:** ⬜
+**Status:** 🟡
 
 What we'll do:
-- Define the shape of the result: prayer points, scriptures, 7 declarations, announcements (each with timestamps and the caption excerpt it came from)
+- Define the shape of the result: prayer points (with start and end timestamps), scriptures, 7 declarations, announcements (each with timestamps and the caption excerpt it came from)
+- Trim the first 30 minutes of captions in Python code (skips pre-show and previous livestream replays)
 - Write the prompt that tells the AI what to extract and what to ignore
-- Connect to Groq, behind a common interface so Claude can replace it later
-- Add Claude as a second provider
+- Connect to DeepSeek, behind a common interface so another provider can replace it
+- Add Gemini as a fallback provider
 - Compare both on a few past livestreams
 
 **Done when:** we pass in captions and get back the 4 categories as structured data.
@@ -73,6 +74,7 @@ What we'll do:
 
 What we'll do:
 - Design the tables: videos, runs, steps, extracted items, deliveries, errors
+- Track extraction attempts (`attempt_number`, before-and-after items, and a count of made-up/flagged claims on prior attempts)
 - Write plain SQL migration files (`001_create_tables.sql`, ...), no ORM
 - Write `migrate.py` to run new migrations in order, so the same schema works locally and on Supabase
 - Write functions to save and read runs and results
@@ -103,6 +105,7 @@ What we'll do:
 - Save each step's result so a failed step can be retried without starting over
 - Prevent duplicate runs and duplicate messages
 - Retry failed calls with waiting time between attempts
+- Retry extraction once if validation catches made-up claims, keeping both before and after attempts in the database (capped at 1 retry to protect budget)
 - Alert you (not Mum) when something fails
 - Add logging
 
