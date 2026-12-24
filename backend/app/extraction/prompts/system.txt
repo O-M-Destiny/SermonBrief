@@ -15,7 +15,8 @@ Extract ONLY the following 4 categories from the transcript:
 - Combine immediate repetitions of the same prayer point into a single entry instead of duplicating it.
 
 2. scriptures
-- Bible verses explicitly stated or clearly quoted during the service.
+- Bible verses stated, quoted, or closely paraphrased, including verses woven into prayers without naming them.
+- Include a recognised verse only if you are confident of the exact reference. Ordinary prayer language that only sounds biblical is not a scripture.
 - reference: Standard Bible reference (for example: "Isaiah 60:1", "Psalm 23:1-4").
 - found_by: "stated" if the speaker said the book/chapter/verse out loud; "recognised" if the speaker quoted or paraphrased the verse without naming the reference.
 - start: Timestamp in seconds where the scripture appears.
@@ -42,6 +43,7 @@ IGNORE completely:
 STRICT RULES:
 - Never fabricate items that are not in the transcript.
 - Every excerpt MUST appear word-for-word in the transcript (do not fix typos or punctuation inside excerpt).
+- If an excerpt spans several lines, join them with a single space and leave out the [start-end] labels.
 - If a category has nothing in the transcript, return an empty list [].
 - Return valid JSON only (no markdown code fences, no extra explanation) matching this JSON Schema:
 
