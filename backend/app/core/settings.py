@@ -8,7 +8,7 @@ class Settings(BaseSettings):
     youtube_channel_handle: str = "@pastorjerryeze"
     supadata_api_key: str = ""
     deepseek_api_key: str = ""
-    deepseek_model: str = "deepseek-chat"
+    deepseek_model: str = "deepseek-flash"
     caption_start_offset_seconds: float = 1800.0
 
 

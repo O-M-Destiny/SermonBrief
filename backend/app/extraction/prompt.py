@@ -1,19 +1,25 @@
 import json
 from pathlib import Path
 
+from app.core.logging import get_logger
 from app.extraction.models import ExtractionResult
 
 SYSTEM_PROMPT_PATH = Path(__file__).parent / "prompts" / "system.txt"
+logger = get_logger(__name__)
 
 
 def build_system_prompt() -> str:
     template = SYSTEM_PROMPT_PATH.read_text(encoding="utf-8")
     schema = json.dumps(ExtractionResult.model_json_schema(), indent=2)
-    return template.replace("{schema}", schema)
+    prompt = template.replace("{schema}", schema)
+    logger.info("Built system prompt (%d chars)", len(prompt))
+    return prompt
 
 
 def build_user_prompt(transcript: str) -> str:
-    return f"Extract from the following NSPPD livestream transcript:\n\n{transcript}"
+    prompt = f"Extract from the following NSPPD livestream transcript:\n\n{transcript}"
+    logger.info("Built user prompt (%d chars)", len(prompt))
+    return prompt
 
 
 if __name__ == "__main__":

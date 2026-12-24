@@ -42,6 +42,8 @@ class DeepSeekExtractor:
             json={
                 "model": self.model,
                 "temperature": 0,
+                "max_tokens": 32000,
+                "thinking": {"type": "disabled"},
                 "response_format": {"type": "json_object"},
                 "messages": [
                     {"role": "system", "content": build_system_prompt()},
@@ -60,7 +62,11 @@ class DeepSeekExtractor:
             usage.get("completion_tokens"),
         )
 
-        content = data["choices"][0]["message"]["content"]
+        choice = data["choices"][0]
+        if choice["finish_reason"] != "stop":
+            raise ValueError(f"DeepSeek stopped early: {choice['finish_reason']}")
+
+        content = choice["message"]["content"]
         result = ExtractionResult.model_validate_json(content)
         logger.info(
             "Extracted prayer_points=%d scriptures=%d declarations=%d announcements=%d",
