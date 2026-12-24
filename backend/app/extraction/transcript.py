@@ -1,11 +1,21 @@
+from app.core.logging import get_logger
 from app.youtube.models import CaptionSegment
+
+logger = get_logger(__name__)
 
 
 def trim_captions(
     segments: list[CaptionSegment],
     start_offset_seconds: float = 1800.0,
 ) -> list[CaptionSegment]:
-    return [segment for segment in segments if segment.start >= start_offset_seconds]
+    trimmed = [segment for segment in segments if segment.start >= start_offset_seconds]
+    logger.info(
+        "Kept %d/%d segments after %.1fs",
+        len(trimmed),
+        len(segments),
+        start_offset_seconds,
+    )
+    return trimmed
 
 
 def format_transcript(segments: list[CaptionSegment]) -> str:
@@ -17,7 +27,9 @@ def format_transcript(segments: list[CaptionSegment]) -> str:
         start = round(segment.start)
         end = round(segment.start + segment.duration)
         lines.append(f"[{start}-{end}] {cleaned_text}")
-    return "\n".join(lines)
+    formatted = "\n".join(lines)
+    logger.info("Formatted %d lines (%d chars)", len(lines), len(formatted))
+    return formatted
 
 
 if __name__ == "__main__":

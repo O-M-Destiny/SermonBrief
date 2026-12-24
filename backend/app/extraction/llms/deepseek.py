@@ -1,6 +1,6 @@
 import httpx
 
-from app.core.logging import log_call
+from app.core.logging import get_logger, log_call
 from app.core.settings import settings
 from app.extraction.models import ExtractionResult
 from app.extraction.prompt import build_system_prompt, build_user_prompt
@@ -8,6 +8,7 @@ from app.extraction.transcript import format_transcript, trim_captions
 from app.youtube.models import CaptionSegment
 
 DEEPSEEK_API_URL = "https://api.deepseek.com/chat/completions"
+logger = get_logger(__name__)
 
 
 class DeepSeekExtractor:
@@ -51,8 +52,24 @@ class DeepSeekExtractor:
         )
         response.raise_for_status()
 
-        content = response.json()["choices"][0]["message"]["content"]
-        return ExtractionResult.model_validate_json(content)
+        data = response.json()
+        usage = data.get("usage", {})
+        logger.info(
+            "DeepSeek usage: prompt_tokens=%s completion_tokens=%s",
+            usage.get("prompt_tokens"),
+            usage.get("completion_tokens"),
+        )
+
+        content = data["choices"][0]["message"]["content"]
+        result = ExtractionResult.model_validate_json(content)
+        logger.info(
+            "Extracted prayer_points=%d scriptures=%d declarations=%d announcements=%d",
+            len(result.prayer_points),
+            len(result.scriptures),
+            len(result.declarations),
+            len(result.announcements),
+        )
+        return result
 
 
 if __name__ == "__main__":
