@@ -23,7 +23,9 @@ Extract ONLY the following 4 categories from the transcript:
 - excerpt: A short verbatim quote copied word-for-word from the transcript.
 
 3. declarations
-- The prophetic declarations (typically 7 declarations spoken during the service).
+- The distinct prophetic declarations segment (typically 7 declarations spoken near the end of the prayers, often right before announcements).
+- A single declaration can span multiple sentences; keep related sentences together as one entry instead of splitting each sentence into separate items.
+- Do not include repeated crowd shout-outs or closing taglines (like "My joy is full" or "It is a new season") as separate declarations, and never duplicate the same declaration.
 - text: Clean, well-punctuated declaration.
 - start: Timestamp in seconds.
 - excerpt: A short verbatim quote copied word-for-word from the transcript.
