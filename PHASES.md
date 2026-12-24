@@ -49,6 +49,8 @@ What we'll do:
 - Add Gemini as a fallback provider
 - Compare both on a few past livestreams
 
+> **Study later:** Python `Protocol` vs inheritance (composition over inheritance) — used in `app/extraction/base.py` so DeepSeek and Gemini share one `extract()` interface even though their APIs work differently.
+
 **Done when:** we pass in captions and get back the 4 categories as structured data.
 
 ---
