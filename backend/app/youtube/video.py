@@ -3,13 +3,14 @@ from urllib.parse import parse_qs, urlparse
 
 import httpx
 
-from app.core.logging import log_call
+from app.core.logging import get_logger, log_call
 from app.core.settings import settings
 from app.youtube.models import VideoInfo
 
 YOUTUBE_CHANNELS_URL = "https://www.googleapis.com/youtube/v3/channels"
 YOUTUBE_PLAYLIST_ITEMS_URL = "https://www.googleapis.com/youtube/v3/playlistItems"
 YOUTUBE_VIDEOS_URL = "https://www.googleapis.com/youtube/v3/videos"
+logger = get_logger(__name__)
 
 
 @log_call
@@ -64,13 +65,21 @@ def get_video_info(video_id: str) -> VideoInfo:
         or snippet["publishedAt"]
     )
 
-    return VideoInfo(
+    video = VideoInfo(
         video_id=video_id,
         title=snippet["title"],
         url=f"https://www.youtube.com/watch?v={video_id}",
         published_at=published_at,
         has_ended=has_ended,
     )
+    logger.info(
+        "Video %s | title=%r | published_at=%s | has_ended=%s",
+        video.video_id,
+        video.title,
+        video.published_at.isoformat(),
+        video.has_ended,
+    )
+    return video
 
 
 @log_call
@@ -90,12 +99,15 @@ def get_uploads_playlist_id(channel_handle: str) -> str:
     if not items:
         raise ValueError(f"Channel not found: {channel_handle}")
 
-    return items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    playlist_id = items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    logger.info("Resolved %s -> uploads playlist %s", channel_handle, playlist_id)
+    return playlist_id
 
 
 @log_call
 def find_todays_livestream(channel_handle: str = settings.youtube_channel_handle, target_date: date | None = None,) -> VideoInfo | None:
     lookup_date = target_date or datetime.now(timezone.utc).date()
+    logger.info("Searching %s for NSPPD livestream on %s", channel_handle, lookup_date)
     playlist_id = get_uploads_playlist_id(channel_handle)
 
     response = httpx.get(
@@ -110,15 +122,20 @@ def find_todays_livestream(channel_handle: str = settings.youtube_channel_handle
     )
     response.raise_for_status()
 
-    for item in response.json().get("items", []):
+    items = response.json().get("items", [])
+    logger.info("Checked %d recent uploads from playlist %s", len(items), playlist_id)
+
+    for item in items:
         snippet = item["snippet"]
         if "nsppd" not in snippet["title"].lower():
             continue
         video_id = snippet["resourceId"]["videoId"]
         video = get_video_info(video_id)
         if video.published_at.date() == lookup_date:
+            logger.info("Matched livestream %s (%r)", video.video_id, video.title)
             return video
 
+    logger.info("No NSPPD livestream found for %s", lookup_date)
     return None
 
 
