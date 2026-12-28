@@ -64,6 +64,12 @@ What we'll do:
 - Check that each excerpt the AI quoted really exists in the captions (catches made-up items)
 - Check there are exactly 7 declarations
 - Mark each item as verified or flagged, never silently fix it
+- **Last step:** find the declarations section in code before calling the AI (`find_declarations_section` in `app/extraction/transcript.py`):
+  - Find where "declaration" and "WhatsApp" are said close together, and take about the 4 minutes before it
+  - Put START/END markers around that section in the transcript, and tell the AI to take declarations only from inside it
+  - Flag any declaration whose time is outside the section
+  - If the WhatsApp line isn't found, send the transcript without markers and log a warning
+  - Test on 4 videos: `gMZ6zPk_jKI`, `cBLMMYyEao8`, `qHr9uQnAXVg`, `0b_XH6GFXSc` (declarations started 1 min 45 s to 3 min 20 s before the line)
 
 **Done when:** every extracted item has a verified or flagged status with a reason.
 
@@ -184,3 +190,4 @@ What we'll do:
 - **2026-12-16 (Phase 1):** uv project, Dockerfile, docker-compose (api + postgres:17 with volume), .env/.env.example, ignore files and /health are done and tested. Pushed to https://github.com/O-M-Destiny/SermonBrief. Next: Phase 2 (YouTube).
 - **2026-12-21 (Phase 2 - in progress):** Built `app/youtube/` (`models.py`, `captions.py`, `video.py` using YouTube Data API v3 + `youtube-transcript-api`), `app/core/logging.py` (`@log_call`), and `app/core/settings.py` (`pydantic-settings`). Tested all functions in Docker against `@pastorjerryeze` (`gMZ6zPk_jKI`). Tested caption downloads on GitHub Actions (`test-captions.yml`): YouTube returned `403 Forbidden` to the cloud IP. Next: explore cloud-friendly caption providers (e.g., Supadata free tier) and test `find_todays_livestream` during a live broadcast to finish Phase 2.
 - **2026-12-22 (Phase 2 - done):** Tested `find_todays_livestream` during today's live (`has_ended=False`, `has_captions=False`, no crash). Switched `has_captions` to YouTube Data API v3 (`captions.list`, 0 Supadata credits) and `fetch_captions` to Supadata (`mode=native`, 1 credit/video, with language and empty-content guards), and removed `youtube-transcript-api`. Verified green on GitHub Actions cloud runner (`has_captions` 0.29s, `fetch_captions` 1.62s, 2,104 segments). Optional fix for later: a same-day normal upload with "NSPPD" in the title could be picked; add an `is_livestream` check to `VideoInfo`. Next: Phase 3 (AI extraction).
+- **2026-12-28 (Phase 3 - in progress):** DeepSeek extraction works end to end (`app/extraction/run.py`). Tested on 4 livestreams. Fixed wrong declarations: the prompt now works backwards from the "declarations will be dropping on WhatsApp" line, because the pastor does not always say "if you're ready with your declaration". Kept thinking on `low`: turning it off used far fewer tokens but gave wrong scriptures, 40+ prayer points and a missing declaration. Open problems: prayer points vary a little between runs, a count of 7 does not prove the declarations are right, and the AI sometimes guesses words the captions got wrong. Supadata rejects two requests at the same time (429), so fetch one video at a time. Still to do in Phase 3: Gemini fallback and comparison. Next: Phase 4, with the declarations section finder as its last step.
