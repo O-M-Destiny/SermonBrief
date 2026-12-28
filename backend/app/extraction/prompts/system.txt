@@ -30,8 +30,10 @@ Extract ONLY the following 4 categories from the transcript:
 - excerpt: A short verbatim quote copied word-for-word from the transcript.
 
 3. declarations
-- The seven declarations are ONE continuous block. It usually opens with words like "if you're ready with your declaration" and finishes just before the host says the declarations will be posted on the WhatsApp channel. Find that block first.
-- Extract only from inside that block. Declarations or prophecies anywhere else do not belong in this category.
+- The seven declarations are ONE continuous block, about 1 to 3 minutes long. First find where the host says the declarations will be dropping or posted on the WhatsApp channel. The block is the last thing before that line, so work backwards from there.
+- The block comes AFTER the seed of thanksgiving and the blessing over the seed. It often starts after shouts like "will you shout?", "is that all you're going to do?" or "if you're ready with your declaration", but these words are not always said.
+- Extract only from inside that block. Anything said before or during the seed of thanksgiving is NOT a declaration, even if it says "I announce", "I declare" or "shout".
+- The declarations often share a repeated opening or closing phrase, such as the theme of the day. When the same phrase opens each one, every repeat starts a new declaration.
 - An "amen", "hallelujah" or "louder" does NOT always end a declaration. The minister may say half, call for an amen, then continue. Decide by meaning: if the next words continue the same thought, keep them in the same declaration. Start a new one only when a new thought begins.
 - If he repeats a line after the amen, include it once.
 - The first declaration starts right after the opening words, even without a "somebody shout" cue. The theme phrase alone is never a declaration.
