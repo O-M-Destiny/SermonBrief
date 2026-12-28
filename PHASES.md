@@ -39,15 +39,15 @@ What we'll do:
 ---
 
 ## Phase 3: AI extraction
-**Status:** 🟡
+**Status:** ✅
 
 What we'll do:
 - Define the shape of the result: prayer points (with start and end timestamps), scriptures, 7 declarations, announcements (each with timestamps and the caption excerpt it came from)
 - Trim the first 30 minutes of captions in Python code (skips pre-show and previous livestream replays)
 - Write the prompt that tells the AI what to extract and what to ignore
 - Connect to DeepSeek, behind a common interface so another provider can replace it
-- Add Gemini as a fallback provider
-- Compare both on a few past livestreams
+- Add a fallback provider (Gemini) — deferred to Phase 7 when we introduce fallbacks
+- Future enhancement: slice out the short declarations section in Python and run Groq (or another AI model) specifically on that small slice
 
 > **Study later:** Python `Protocol` vs inheritance (composition over inheritance) — used in `app/extraction/base.py` so DeepSeek and Gemini share one `extract()` interface even though their APIs work differently.
 
@@ -190,4 +190,4 @@ What we'll do:
 - **2026-12-16 (Phase 1):** uv project, Dockerfile, docker-compose (api + postgres:17 with volume), .env/.env.example, ignore files and /health are done and tested. Pushed to https://github.com/O-M-Destiny/SermonBrief. Next: Phase 2 (YouTube).
 - **2026-12-21 (Phase 2 - in progress):** Built `app/youtube/` (`models.py`, `captions.py`, `video.py` using YouTube Data API v3 + `youtube-transcript-api`), `app/core/logging.py` (`@log_call`), and `app/core/settings.py` (`pydantic-settings`). Tested all functions in Docker against `@pastorjerryeze` (`gMZ6zPk_jKI`). Tested caption downloads on GitHub Actions (`test-captions.yml`): YouTube returned `403 Forbidden` to the cloud IP. Next: explore cloud-friendly caption providers (e.g., Supadata free tier) and test `find_todays_livestream` during a live broadcast to finish Phase 2.
 - **2026-12-22 (Phase 2 - done):** Tested `find_todays_livestream` during today's live (`has_ended=False`, `has_captions=False`, no crash). Switched `has_captions` to YouTube Data API v3 (`captions.list`, 0 Supadata credits) and `fetch_captions` to Supadata (`mode=native`, 1 credit/video, with language and empty-content guards), and removed `youtube-transcript-api`. Verified green on GitHub Actions cloud runner (`has_captions` 0.29s, `fetch_captions` 1.62s, 2,104 segments). Optional fix for later: a same-day normal upload with "NSPPD" in the title could be picked; add an `is_livestream` check to `VideoInfo`. Next: Phase 3 (AI extraction).
-- **2026-12-28 (Phase 3 - in progress):** DeepSeek extraction works end to end (`app/extraction/run.py`). Tested on 4 livestreams. Fixed wrong declarations: the prompt now works backwards from the "declarations will be dropping on WhatsApp" line, because the pastor does not always say "if you're ready with your declaration". Kept thinking on `low`: turning it off used far fewer tokens but gave wrong scriptures, 40+ prayer points and a missing declaration. Open problems: prayer points vary a little between runs, a count of 7 does not prove the declarations are right, and the AI sometimes guesses words the captions got wrong. Supadata rejects two requests at the same time (429), so fetch one video at a time. Still to do in Phase 3: Gemini fallback and comparison. Next: Phase 4, with the declarations section finder as its last step.
+- **2026-12-28 (Phase 3 - done):** Built `app/extraction/` (`models.py`, `transcript.py`, `prompts/system.txt`, `prompt.py`, `base.py`, `llms/deepseek.py`, `run.py`). DeepSeek extraction works end to end and was tested on 4 livestreams. Kept `thinking` enabled with `reasoning_effort="low"` (turning it off used fewer tokens but hurt scripture accuracy and declaration grouping). Open notes: prayer points vary slightly between runs, a count of 7 does not prove the declarations are right, and Supadata rejects concurrent requests (429), so fetch one video at a time. Deferred Gemini fallback to Phase 7, and noted a future option to slice out the declarations block in Python and run Groq (or another model) specifically on that small slice. Next: Phase 4 (Validation and KJV check).
