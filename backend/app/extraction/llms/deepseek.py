@@ -41,16 +41,16 @@ class DeepSeekExtractor:
             },
             json={
                 "model": self.model,
-                "temperature": 0,
-                "max_tokens": 32000,
-                "thinking": {"type": "disabled"},
+                "max_tokens": 64000,
+                "thinking": {"type": "enabled"},
+                "reasoning_effort": "low",
                 "response_format": {"type": "json_object"},
                 "messages": [
                     {"role": "system", "content": build_system_prompt()},
                     {"role": "user", "content": build_user_prompt(transcript)},
                 ],
             },
-            timeout=120.0,
+            timeout=300.0,
         )
         response.raise_for_status()
 

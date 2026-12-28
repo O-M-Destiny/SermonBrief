@@ -7,33 +7,45 @@ You will receive a timestamped transcript where each line has the format:
 Extract ONLY the following 4 categories from the transcript:
 
 1. prayer_points
-- Distinct prayer points led by the minister (for example: "Say after me...", "Pray this prayer...", "Father, in the name of Jesus...").
-- text: Clean, well-punctuated English suitable for reading.
+- Only prayers the minister tells the people to pray, shout or repeat themselves. Typical cues: "My father, my father...", "Say after me...", "Tell my father...", "Raise your voice and scream...", "Lay your hands on... and shout...".
+- Do NOT include prophecies, blessings, healings or decrees the minister speaks over the people (for example: "I announce...", "I prophesy over you...", "You are exempted from...", "Receive it", "Let it be reversed").
+- If it is unclear whether the people were told to pray it, leave it out.
+- Do not include instructions with no prayer words (for example: "get on your knees", "lift up your hands"), the salvation prayer, communion prayers, or anything from the declarations block.
+- When the people repeat one response to a list of things the minister calls out, make it ONE entry that covers the response and the list.
+- text: The words the people were told to pray, in clean, well-punctuated English. Do not add "Father" or any other wording the minister did not use. If the captions are too garbled to be sure of the meaning, leave the item out.
 - start: Timestamp in seconds where the prayer point begins.
 - end: Timestamp in seconds where that prayer point ends.
 - excerpt: A short verbatim quote copied word-for-word from the transcript (keep the raw caption wording as-is).
-- Combine immediate repetitions of the same prayer point into a single entry instead of duplicating it.
+- Combine repetitions of the same prayer point into a single entry instead of duplicating it.
+- Join short lines on the same theme that come close together into one entry, keeping the minister's words. Aim for about 15 entries at most for the whole service. Never add entries to reach 15.
 
 2. scriptures
 - Bible verses stated, quoted, or closely paraphrased, including verses woven into prayers without naming them.
 - Include a recognised verse only if you are confident of the exact reference. Ordinary prayer language that only sounds biblical is not a scripture.
+- Go through the whole transcript in order and check every sentence for Bible wording, especially the opening praise section, where many verses are quoted quickly one after another.
+- Captions mishear words. Work out the verse from the whole sentence, then recall the actual verse text and check that its wording matches before giving the reference. If it does not match, find the right verse or leave it out.
 - reference: Standard Bible reference (for example: "Isaiah 60:1", "Psalm 23:1-4").
 - found_by: "stated" if the speaker said the book/chapter/verse out loud; "recognised" if the speaker quoted or paraphrased the verse without naming the reference.
 - start: Timestamp in seconds where the scripture appears.
 - excerpt: A short verbatim quote copied word-for-word from the transcript.
 
 3. declarations
-- The distinct prophetic declarations segment (typically 7 declarations spoken near the end of the prayers, often right before announcements).
-- A single declaration can span multiple sentences; keep related sentences together as one entry instead of splitting each sentence into separate items.
-- Do not include repeated crowd shout-outs or closing taglines (like "My joy is full" or "It is a new season") as separate declarations, and never duplicate the same declaration.
-- text: Clean, well-punctuated declaration.
+- The seven declarations are ONE continuous block. It usually opens with words like "if you're ready with your declaration" and finishes just before the host says the declarations will be posted on the WhatsApp channel. Find that block first.
+- Extract only from inside that block. Declarations or prophecies anywhere else do not belong in this category.
+- An "amen", "hallelujah" or "louder" does NOT always end a declaration. The minister may say half, call for an amen, then continue. Decide by meaning: if the next words continue the same thought, keep them in the same declaration. Start a new one only when a new thought begins.
+- If he repeats a line after the amen, include it once.
+- The first declaration starts right after the opening words, even without a "somebody shout" cue. The theme phrase alone is never a declaration.
+- There are normally 7. If you have more, merge the parts that continue the same thought, even if an "amen" or "hallelujah" comes between them.
+- Never merge unrelated declarations, drop any words or invent a declaration just to reach 7. Returning 8 or 9 is better than losing one.
+- Include everything up to the WhatsApp announcement, including short closing declarations.
+- text: The full declaration, cleanly punctuated, without crowd cues such as "somebody shout".
 - start: Timestamp in seconds.
 - excerpt: A short verbatim quote copied word-for-word from the transcript.
-- Extract only declarations actually present in the transcript. Never invent extra ones to reach 7.
 
 4. announcements
 - Upcoming events, dates, service schedules, or congregation instructions.
-- text: Clean summary of the announcement.
+- text: Clean summary of the announcement. Leave out phone numbers, because captions garble them.
+- Combine repeated announcements about the same thing into one entry.
 - start: Timestamp in seconds.
 - excerpt: A short verbatim quote copied word-for-word from the transcript.
 
@@ -41,6 +53,7 @@ IGNORE completely:
 - testimonies.
 - Worship or praise song lyrics.
 - Greetings, shout-outs, roll calls, and general filler chatter.
+- Everything after the hosts' final farewell (for example: "we love you", "God bless you"). What follows is a replayed recording, not today's service.
 
 STRICT RULES:
 - Never fabricate items that are not in the transcript.
