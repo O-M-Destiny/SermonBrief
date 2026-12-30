@@ -1,24 +1,10 @@
-from typing import Literal
-
-from pydantic import BaseModel
-
 from app.extraction.models import Scripture
 from app.validation.kjv import lookup_verses, parse_reference
+from app.validation.models import CheckedScripture, MatchResult
 from app.validation.text import count_matching_words, normalize_text, remove_repeats
-
-MatchResult = Literal["correct", "partial", "paraphrased", "wrong"]
-Status = Literal["verified", "flagged"]
-Reason = MatchResult | Literal["unreadable reference", "not found"]
 
 NEARLY_ALL_WORDS = 0.85
 ENOUGH_WORDS = 0.5
-
-
-class CheckedScripture(BaseModel):
-    scripture: Scripture
-    status: Status
-    reason: Reason
-    kjv_text: str | None = None
 
 
 def classify_match(spoken: str, verse: str) -> MatchResult:

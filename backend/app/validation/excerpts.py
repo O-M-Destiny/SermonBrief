@@ -1,27 +1,10 @@
-from typing import Literal
-
-from pydantic import BaseModel
-
+from app.validation.models import ExcerptCheck
 from app.validation.text import count_matching_words, normalize_text
 from app.youtube.models import CaptionSegment
-
-Status = Literal["verified", "flagged"]
-Reason = Literal[
-    "found",
-    "empty excerpt",
-    "no captions in window",
-    "not found in captions",
-]
 
 WINDOW_BEFORE_SECONDS = 30.0
 WINDOW_AFTER_SECONDS = 60.0
 MIN_MATCH_RATIO = 0.8
-
-
-class ExcerptCheck(BaseModel):
-    status: Status
-    reason: Reason
-    match_ratio: float = 0.0
 
 
 def get_caption_window(
@@ -77,14 +60,14 @@ if __name__ == "__main__":
         CaptionSegment(text="remember our midweek service", start=2200.0, duration=4.0),
     ]
 
-    # print("Window around 1840s (no end):")
-    # print(" ", repr(get_caption_window(sample_segments, start=1840.0)))
+    print("Window around 1840s (no end):")
+    print(" ", repr(get_caption_window(sample_segments, start=1840.0)))
 
-    # print("\nWindow around 1840s-1850s:")
-    # print(" ", repr(get_caption_window(sample_segments, start=1840.0, end=1850.0)))
+    print("\nWindow around 1840s-1850s:")
+    print(" ", repr(get_caption_window(sample_segments, start=1840.0, end=1850.0)))
 
-    # print("\nWindow around 5000s (no captions nearby):")
-    # print(" ", repr(get_caption_window(sample_segments, start=5000.0)))
+    print("\nWindow around 5000s (no captions nearby):")
+    print(" ", repr(get_caption_window(sample_segments, start=5000.0)))
 
     print("\nTesting check_excerpt:")
     samples = [
