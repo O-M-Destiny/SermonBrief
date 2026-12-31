@@ -48,8 +48,6 @@ class ValidationResult(BaseModel):
     scriptures: list[ValidatedScripture]
     declarations: list[ValidatedItem[Declaration]]
     announcements: list[ValidatedItem[Announcement]]
-    declarations_count_ok: bool
-    declarations_count_reason: str | None = None
 
 
 if __name__ == "__main__":
@@ -97,8 +95,6 @@ if __name__ == "__main__":
         scriptures=[scripture],
         declarations=[declaration],
         announcements=[announcement],
-        declarations_count_ok=False,
-        declarations_count_reason="expected 7 declarations, got 1",
     )
     print(result.model_dump_json(indent=2))
 
